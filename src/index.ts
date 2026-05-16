@@ -52,11 +52,6 @@ const corsOptions: cors.CorsOptions = {
   optionsSuccessStatus: 200,
 };
 
-// Set fallback JWT_SECRET if not in environment
-if (!process.env.JWT_SECRET) {
-  process.env.JWT_SECRET = 'fallback-jwt-secret-for-development';
-}
-
 // CORS before helmet so OPTIONS preflight always gets ACAO / ACAH / ACAM
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));
@@ -2943,7 +2938,7 @@ app.post('/auth/login', async (req: Request, res: Response) => {
       // Generate JWT token
       const token = jwt.sign(
         { userId: user.id, email: user.email, role: user.role },
-        process.env.JWT_SECRET || 'fallback-secret',
+        process.env.JWT_SECRET as string,
         { expiresIn: '7d' }
       );
 
